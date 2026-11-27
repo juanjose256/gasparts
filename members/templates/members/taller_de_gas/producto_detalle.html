@@ -15,14 +15,14 @@
                 <p class="detalle-desc">{{ producto.descripcion }}</p>
                 <div class="detalle-precio">${{ producto.precio }}</div>
                 <div class="detalle-stock">
-                    {% if producto.stock > 0 %}
-                        <span class="stock-ok">En stock ({{ producto.stock }} disponibles)</span>
+                    {% if producto.disponibilidad == 'disponible' %}
+                        <span class="stock-ok">{{ producto.get_disponibilidad_display }}</span>
                     {% else %}
-                        <span class="stock-bad">Sin stock</span>
+                        <span class="stock-bad">{{ producto.get_disponibilidad_display }}</span>
                     {% endif %}
                 </div>
                 <div class="detalle-actions">
-                    <button class="btn btn-primary" onclick="agregarAlCarrito({{ producto.id }})">Comprar ahora</button>
+                    <button class="btn btn-primary" onclick="agregarAlCarrito({{ producto.id }}, '{{ producto.nombre|escapejs }}', {{ producto.precio }}, '/static/{{ producto.imagen }}')">Comprar ahora</button>
                     <a href="{% url 'productos' %}" class="btn btn-ghost">Volver</a>
                 </div>
             </div>
@@ -33,7 +33,14 @@
             {% if user.is_authenticated %}
             <form method="post" action="{% url 'agregar_comentario' producto.id %}" class="comentario-form">
                 {% csrf_token %}
-                <textarea name="texto" placeholder="Escribe tu comentario..." required></textarea>
+                <select name="rating" required>
+                    <option value="5">5 estrellas</option>
+                    <option value="4">4 estrellas</option>
+                    <option value="3">3 estrellas</option>
+                    <option value="2">2 estrellas</option>
+                    <option value="1">1 estrella</option>
+                </select>
+                <textarea name="comment" placeholder="Escribe tu comentario..." required></textarea>
                 <button type="submit" class="btn btn-primary">Enviar comentario</button>
             </form>
             {% else %}
@@ -43,10 +50,10 @@
                 {% for c in comentarios %}
                 <div class="comentario-item">
                     <div class="comentario-header">
-                        <strong>{{ c.usuario.username }}</strong>
-                        <span class="comentario-fecha">{{ c.fecha|date:"d/m/Y H:i" }}</span>
+                        <strong>{{ c.nombre }} ({{ c.calificacion }}★)</strong>
+                        <span class="comentario-fecha">{{ c.creado|date:"d/m/Y H:i" }}</span>
                     </div>
-                    <p>{{ c.texto }}</p>
+                    <p>{{ c.comentario }}</p>
                 </div>
                 {% empty %}
                 <p class="no-comentarios">No hay comentarios aún. ¡Sé el primero!</p>

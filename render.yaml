@@ -3,7 +3,7 @@ services:
     name: gasparts
     runtime: python
     plan: free
-    buildCommand: "./build.sh"
+    buildCommand: "bash build.sh"
     startCommand: "gunicorn MiSitio.wsgi:application"
     envVars:
       - key: PYTHON_VERSION

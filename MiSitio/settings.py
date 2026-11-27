@@ -5,10 +5,14 @@ Configurado para funcionar en local (DEBUG=True por defecto) y en Render
 (variables de entorno).
 """
 
+import importlib.util
 import os
 from pathlib import Path
 
-import dj_database_url
+try:
+    import dj_database_url
+except ImportError:
+    dj_database_url = None
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -25,8 +29,8 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-clave-insegura-cambiar-en-pr
 # Local: DEBUG=True. En Render se pone DEBUG=False (ver render.yaml).
 DEBUG = env_bool("DEBUG", True)
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
-CSRF_TRUSTED_ORIGINS = []
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".onrender.com"]
+CSRF_TRUSTED_ORIGINS = ["https://*.onrender.com"]
 
 RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 if RENDER_EXTERNAL_HOSTNAME:
@@ -41,7 +45,6 @@ for host in filter(None, os.environ.get("EXTRA_ALLOWED_HOSTS", "").split(",")):
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-    SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
 
@@ -59,7 +62,10 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',  # sirve los archivos estáticos en Render
+]
+if importlib.util.find_spec('whitenoise') is not None:
+    MIDDLEWARE.append('whitenoise.middleware.WhiteNoiseMiddleware')  # sirve los archivos estáticos en Render
+MIDDLEWARE += [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -90,12 +96,20 @@ WSGI_APPLICATION = 'MiSitio.wsgi.application'
 
 # --- Base de datos -----------------------------------------------------------
 # Si existe DATABASE_URL (Render + PostgreSQL) se usa esa; si no, SQLite local.
-DATABASES = {
-    'default': dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
-        conn_max_age=600,
-    )
-}
+if dj_database_url is not None and os.environ.get("DATABASE_URL"):
+    DATABASES = {
+        'default': dj_database_url.config(
+            default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+            conn_max_age=600,
+        )
+    }
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
@@ -114,10 +128,11 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
-    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
-}
+if importlib.util.find_spec("whitenoise") is not None:
+    STORAGES = {
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+    }
 
 
 # --- Correo ------------------------------------------------------------------
@@ -129,7 +144,7 @@ EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 
 # Correo remitente (debe estar verificado en Brevo) y correo que recibe avisos
 SENDER_EMAIL = os.environ.get("SENDER_EMAIL", EMAIL_HOST_USER or "no-reply@gasparts.local")
-DEFAULT_FROM_EMAIL = f"GasParts <{SENDER_EMAIL}>"
+DEFAULT_FROM_EMAIL = SENDER_EMAIL if "<" in SENDER_EMAIL else f"GasParts <{SENDER_EMAIL}>"
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", SENDER_EMAIL)
 
 if BREVO_API_KEY:
