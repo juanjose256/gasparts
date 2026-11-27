@@ -1,0 +1,83 @@
+{% extends 'members/base.html' %}
+{% block title %}Comentarios - GasParts{% endblock %}
+{% block content %}
+<section class="page-title">
+    <h1>Opiniones de Nuestros Clientes</h1>
+</section>
+
+<section class="rating-summary" style="max-width: 700px; margin: 0 auto 40px; text-align: center;">
+    <div class="rating-overview" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; display: inline-block;">
+        <div class="rating-score" style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 12px;">
+            <span id="avg-rating" style="font-size: 56px; font-weight: 800; color: var(--accent-primary);">{{ promedio }}</span>
+            <div class="rating-stars" style="font-size: 28px; color: #fbbf24;">★★★★★</div>
+        </div>
+        <div class="rating-info" style="color: var(--text-muted); font-size: 15px;">
+            <p style="margin-bottom: 6px;">Calificación promedio</p>
+            <span id="rating-count" style="font-size: 22px; font-weight: 700; color: var(--text-main);">{{ total_comentarios }}</span> opiniones
+        </div>
+    </div>
+</section>
+
+<section class="comments-container">
+    <form class="comment-form" method="post" action="{% url 'comentarios' %}">
+        {% csrf_token %}
+        <h2 style="font-size: 22px; font-weight: 700; color: var(--text-main); margin-bottom: 24px;">Deja tu Opinión</h2>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <div class="form-row">
+            <div class="form-group">
+                <label>Nombre Completo</label>
+                <input type="text" name="name" required placeholder="Tu nombre">
+            </div>
+            <div class="form-group">
+                <label>Correo Electrónico</label>
+                <input type="email" name="email" required placeholder="tu@email.com">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Calificación</label>
+            <select name="rating" required>
+                <option value="">Selecciona una calificación</option>
+                <option value="5">★★★★★ Excelente</option>
+                <option value="4">★★★★☆ Muy Bueno</option>
+                <option value="3">★★★☆☆ Bueno</option>
+                <option value="2">★★☆☆☆ Regular</option>
+                <option value="1">★☆☆☆☆ Malo</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Comentario</label>
+            <textarea name="comment" rows="5" required placeholder="Cuéntanos tu experiencia..."></textarea>
+        </div>
+        <button type="submit" class="submit-button">Publicar Comentario</button>
+    </form>
+
+    <section class="comments-section">
+        <h2 style="font-size: 22px; font-weight: 700; color: var(--text-main); margin-bottom: 24px;">Comentarios Recientes</h2>
+        <div id="comments-container">
+            {% if comentarios %}
+                {% for c in comentarios %}
+                    <div class="comment-card">
+                        <div class="comment-header">
+                            <div>
+                                <strong>{{ c.nombre }}</strong>
+                                <span class="comment-date">{{ c.creado|date:"d/m/Y" }}</span>
+                            </div>
+                            <div class="comment-rating">{{ c.calificacion }}★</div>
+                        </div>
+                        <p class="comment-text">{{ c.comentario }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <h3>No hay comentarios todavía</h3>
+                    <p>Sé el primero en compartir tu experiencia.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+</section>
+{% endblock %}

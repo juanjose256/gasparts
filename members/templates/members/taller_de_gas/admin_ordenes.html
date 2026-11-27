@@ -1,0 +1,24 @@
+{% extends "members/base.html" %}
+{% block title %}Admin - Pedidos{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Pedidos</h1>
+        <table class="admin-table">
+            <thead><tr><th>ID</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Fecha</th><th>Acción</th></tr></thead>
+            <tbody>
+            {% for o in ordenes %}
+            <tr>
+                <td>#{{ o.id }}</td>
+                <td>{{ o.cliente.usuario.username }}</td>
+                <td>${{ o.total }}</td>
+                <td>{{ o.estado }}</td>
+                <td>{{ o.creado|date:"d/m/Y" }}</td>
+                <td><a href="{% url 'admin_orden_estado' o.id %}" class="btn btn-ghost">Cambiar estado</a></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'members/base.html' %}
+{% block title %}Inicio - GasParts{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Refaccionaria de Equipos de Gas</h1>
+        <p>Especialistas en equipos de gas natural y gas LP para camionetas. Calidad garantizada, precios competitivos y atención experta.</p>
+        <video controls class="video-player" poster="/static/members/IMEGENES/taller.jpeg" style="max-width: 100%; margin: 2rem 0;">
+            <source src="/static/members/video/video.mp4" type="video/mp4">
+            Tu navegador no soporta el video.
+        </video>
+        <a href="{% url 'productos' %}" class="cta-button">Ver Productos</a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h3>⚡ Calidad Garantizada</h3>
+        <p>Todos nuestros productos cumplen con los estándares de calidad y seguridad más exigentes del mercado.</p>
+    </div>
+    <div class="feature-card">
+        <h3>🔧 Experiencia Profesional</h3>
+        <p>Años de experiencia en el sector de equipos de gas para vehículos y camionetas.</p>
+    </div>
+    <div class="feature-card">
+        <h3>🤝 Atención Personalizada</h3>
+        <p>Te asesoramos para encontrar exactamente lo que necesitas para tu vehículo.</p>
+    </div>
+</section>
+{% endblock %}

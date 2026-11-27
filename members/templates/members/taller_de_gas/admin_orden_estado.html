@@ -1,0 +1,19 @@
+{% extends "members/base.html" %}
+{% block title %}Cambiar estado{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Pedido #{{ orden.id }}</h1>
+        <form method="post">
+            {% csrf_token %}
+            <select name="estado" class="auth-input">
+                {% for val,label in orden.ESTADO_CHOICES %}
+                <option value="{{ val }}" {% if val == orden.estado %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{% url 'admin_ordenes' %}" class="btn btn-ghost">Cancelar</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'members/base.html' %}
+{% block title %}Mis Pedidos - GasParts{% endblock %}
+{% block content %}
+<section class="page-title">
+    <h1>Mis Pedidos</h1>
+    <a href="{% url 'mi_cuenta' %}" class="cta-button" style="padding: 10px 24px; font-size: 14px;">Volver a Mi Cuenta</a>
+</section>
+
+<section class="orders-container">
+    <div class="orders-card">
+        <h2>Historial de Órdenes</h2>
+        {% if ordenes %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Número</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Total</th>
+                    <th>Items</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for orden in ordenes %}
+                <tr>
+                    <td>#{{ orden.id }}</td>
+                    <td>{{ orden.creado|date:"d/m/Y H:i" }}</td>
+                    <td><span class="badge badge-{{ orden.estado }}">{{ orden.get_estado_display }}</span></td>
+                    <td>${{ orden.total }}</td>
+                    <td>
+                        <ul class="items-list">
+                            {% for item in orden.items.all %}
+                            <li>{{ item.cantidad }}x {{ item.producto.nombre }} - ${{ item.precio }}</li>
+                            {% empty %}
+                            <li>Sin ítems</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <h3>No tienes pedidos registrados</h3>
+            <p>Realiza tu primera compra desde el catálogo de productos.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

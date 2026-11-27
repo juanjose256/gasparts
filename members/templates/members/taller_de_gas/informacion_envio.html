@@ -1,0 +1,33 @@
+{% extends 'members/base.html' %}
+{% block title %}Informacion de Envio - GasParts{% endblock %}
+{% block content %}
+<section class="page-title">
+    <h1>Informacion de Envio</h1>
+    <a href="{% url 'mi_cuenta' %}" class="cta-button" style="padding: 10px 24px; font-size: 14px;">Volver a Mi Cuenta</a>
+</section>
+
+<div class="account-container">
+    <div class="account-card">
+        <h2>Datos para recibir tu paquete</h2>
+        <p style="color:var(--text-muted); font-size:14px; margin-bottom:20px;">
+            Completa tus datos de contacto y direccion para que podamos enviarte tus pedidos.
+        </p>
+        <form method="post" action="{% url 'informacion_envio' %}">
+            {% csrf_token %}
+            <div class="form-group" style="text-align: left;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Telefono</label>
+                <input type="tel" name="telefono" value="{{ cliente.telefono|default:'' }}" placeholder="Ej: 555-123-4567" style="width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; color: var(--text-main); font-size: 14px; font-family: inherit;">
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Direccion</label>
+                <input type="text" name="direccion" value="{{ cliente.direccion|default:'' }}" placeholder="Calle y numero" style="width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; color: var(--text-main); font-size: 14px; font-family: inherit;">
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Ciudad</label>
+                <input type="text" name="ciudad" value="{{ cliente.ciudad|default:'' }}" placeholder="Ej: Ciudad Mante" style="width: 100%; padding: 12px 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; color: var(--text-main); font-size: 14px; font-family: inherit;">
+            </div>
+            <button type="submit" class="submit-button">Guardar informacion</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

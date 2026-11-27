@@ -1,0 +1,14 @@
+{% extends "members/base.html" %}
+{% block title %}Panel Admin{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Panel de Administración</h1>
+        <div class="admin-grid">
+            <a href="{% url 'admin_productos' %}" class="admin-card"><h3>Productos</h3><p>{{ n_productos }} registrados</p></a>
+            <a href="{% url 'admin_ordenes' %}" class="admin-card"><h3>Pedidos</h3><p>{{ n_ordenes }} registrados</p></a>
+            <a href="/admin/" class="admin-card"><h3>Administración completa</h3><p>Gestionar todas las tablas (proveedores, clientes, comentarios, usuarios, etc.)</p></a>
+        </div>
+    </div>
+</section>
+{% endblock %}

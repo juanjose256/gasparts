@@ -1,0 +1,14 @@
+{% extends "members/base.html" %}
+{% block title %}Eliminar{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Eliminar {{ producto.nombre }}?</h1>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+            <a href="{% url 'admin_productos' %}" class="btn btn-ghost">Cancelar</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

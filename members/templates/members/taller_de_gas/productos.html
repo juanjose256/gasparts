@@ -1,0 +1,56 @@
+{% extends "members/base.html" %}
+
+{% block title %}Productos - GasParts\n{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Productos</h1>
+<div class="product-grid">
+            {% for producto in productos %}
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="/static/{{ producto.imagen }}" alt="{{ producto.nombre }}" onclick="abrirImagen('/static/{{ producto.imagen }}', '{{ producto.nombre|escapejs }}')">
+                </div>
+                <div class="product-body">
+                    <p class="product-cat">{{ producto.categoria }}</p>
+                    <h3 class="product-name">{{ producto.nombre }}</h3>
+                    <p class="product-price">${{ producto.precio }}</p>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="agregarAlCarrito({{ producto.id }}, '{{ producto.nombre }}', {{ producto.precio }}, '/static/{{ producto.imagen }}')">Comprar</button>
+                        <button class="btn btn-ghost" onclick="abrirDetalle({{ producto.id }}, '{{ producto.nombre|escapejs }}', '{{ producto.categoria|escapejs }}', '{{ producto.descripcion|escapejs }}', {{ producto.precio }}, '{{ producto.disponibilidad|default:'0' }}', '/static/{{ producto.imagen }}')">Detalles</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Modal de detalles -->
+<div id="detalle-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-content">
+        <button class="modal-close" onclick="cerrarDetalle()">✕</button>
+        <div class="modal-body">
+            <img id="modal-img" src="" alt="">
+            <div>
+                <p id="modal-cat" class="detalle-cat"></p>
+                <h2 id="modal-nombre"></h2>
+                <p id="modal-desc" class="detalle-desc"></p>
+                <div id="modal-precio" class="detalle-precio"></div>
+                <p id="modal-stock" class="detalle-stock"></p>
+                <button class="btn btn-primary" id="modal-comprar">Comprar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Lightbox de imagen -->
+<div id="lightbox-modal" class="lightbox-overlay" style="display:none;">
+    <button class="lightbox-close" onclick="cerrarImagen()">✕</button>
+    <div class="lightbox-content">
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-titulo" class="lightbox-titulo"></p>
+    </div>
+</div>
+{% endblock %}

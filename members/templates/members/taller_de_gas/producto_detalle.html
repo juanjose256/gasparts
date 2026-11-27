@@ -1,0 +1,58 @@
+{% extends "members/base.html" %}
+
+{% block title %}{{ producto.nombre }} - GasParts{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="detalle-grid">
+            <div class="detalle-img">
+                <img src="/static/{{ producto.imagen }}" alt="{{ producto.nombre }}">
+            </div>
+            <div class="detalle-info">
+                <p class="detalle-cat">{{ producto.categoria }}</p>
+                <h1 class="detalle-titulo">{{ producto.nombre }}</h1>
+                <p class="detalle-desc">{{ producto.descripcion }}</p>
+                <div class="detalle-precio">${{ producto.precio }}</div>
+                <div class="detalle-stock">
+                    {% if producto.stock > 0 %}
+                        <span class="stock-ok">En stock ({{ producto.stock }} disponibles)</span>
+                    {% else %}
+                        <span class="stock-bad">Sin stock</span>
+                    {% endif %}
+                </div>
+                <div class="detalle-actions">
+                    <button class="btn btn-primary" onclick="agregarAlCarrito({{ producto.id }})">Comprar ahora</button>
+                    <a href="{% url 'productos' %}" class="btn btn-ghost">Volver</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="comentarios-section">
+            <h2>Comentarios del producto</h2>
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'agregar_comentario' producto.id %}" class="comentario-form">
+                {% csrf_token %}
+                <textarea name="texto" placeholder="Escribe tu comentario..." required></textarea>
+                <button type="submit" class="btn btn-primary">Enviar comentario</button>
+            </form>
+            {% else %}
+            <p class="login-hint">Inicia sesión para comentar. <a href="{% url 'login' %}">Iniciar sesión</a></p>
+            {% endif %}
+            <div class="comentarios-lista">
+                {% for c in comentarios %}
+                <div class="comentario-item">
+                    <div class="comentario-header">
+                        <strong>{{ c.usuario.username }}</strong>
+                        <span class="comentario-fecha">{{ c.fecha|date:"d/m/Y H:i" }}</span>
+                    </div>
+                    <p>{{ c.texto }}</p>
+                </div>
+                {% empty %}
+                <p class="no-comentarios">No hay comentarios aún. ¡Sé el primero!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

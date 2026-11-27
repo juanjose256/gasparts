@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GasParts{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'members/estilos/estilos.css' %}?v=10">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top bar con acciones de usuario (login/registro/cuenta) -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="top-left">
+                <span class="top-phone">📞 (+52) 831-115-9553</span>
+                <span class="top-email">✉️ ventas@gasparts.com.mx</span>
+            </div>
+            <div class="top-right">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'mi_cuenta' %}" class="top-action top-account">Mi Cuenta <span class="top-arrow">▾</span></a>
+                    {% if user.is_staff %}<a href="{% url 'admin_panel' %}" class="top-action top-account">Admin</a>{% endif %}
+                    <a href="{% url 'pedidos' %}" class="top-action">Mis Pedidos</a>
+                    <a href="{% url 'logout' %}" class="top-action top-logout">Cerrar Sesión</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="top-action top-login">Iniciar Sesión</a>
+                    <a href="{% url 'registro' %}" class="top-action top-register">Regístrate</a>
+                {% endif %}
+                <a href="{% url 'carrito' %}" class="top-action top-cart">
+                    🛒 <span id="top-cart-badge" class="top-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header principal -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-mark">GP</div>
+                <div class="logo-text">Gas<span>Parts</span></div>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <!-- Nav principal -->
+    <nav class="main-nav" id="main-nav">
+        <ul class="nav-list">
+            <li><a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}class="active"{% endif %}>Inicio</a></li>
+            <li><a href="{% url 'servicios' %}" {% if request.resolver_match.url_name == 'servicios' %}class="active"{% endif %}>Servicios</a></li>
+            <li><a href="{% url 'productos' %}" {% if request.resolver_match.url_name == 'productos' %}class="active"{% endif %}>Productos</a></li>
+            <li><a href="{% url 'contactos' %}" {% if request.resolver_match.url_name == 'contactos' %}class="active"{% endif %}>Contactos</a></li>
+            <li><a href="{% url 'comentarios' %}" {% if request.resolver_match.url_name == 'comentarios' %}class="active"{% endif %}>Comentarios</a></li>
+            <li><a href="{% url 'carrito' %}" {% if request.resolver_match.url_name == 'carrito' %}class="active"{% endif %}>Carrito</a></li>
+        </ul>
+    </nav>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo-mark">GP</div>
+                <div class="logo-text">Gas<span>Parts</span></div>
+                <p class="footer-tagline">Refaccionaria de Equipos de Gas para Camionetas - Calidad y Confianza</p>
+            </div>
+            <div class="footer-links">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="{% url 'index' %}">Inicio</a></li>
+                    <li><a href="{% url 'servicios' %}">Servicios</a></li>
+                    <li><a href="{% url 'productos' %}">Productos</a></li>
+                    <li><a href="{% url 'contactos' %}">Contactos</a></li>
+                    <li><a href="{% url 'comentarios' %}">Comentarios</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contacto</h4>
+                <p>📍 Calle Alamo #207, Ciudad Mante, CP. 89800</p>
+                <p>📞 (+52) 831-115-9553</p>
+                <p>✉️ ventas@gasparts.com.mx</p>
+                <p>🕐 Lun-Vie: 9:00am - 7:00pm | Sáb: 9:00am - 3:00pm</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GasParts - Refaccionaria de Equipos de Gas para Camionetas. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div id="popup-overlay" class="popup-overlay" onclick="closePopup()"></div>
+    <div id="popup-modal" class="popup-modal"></div>
+    <script src="{% static 'members/js/javaS.js' %}?v=11"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

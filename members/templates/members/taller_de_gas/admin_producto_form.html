@@ -1,0 +1,15 @@
+{% extends "members/base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">{{ titulo }}</h1>
+        <form method="post" enctype="multipart/form-data" class="auth-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{% url 'admin_productos' %}" class="btn btn-ghost">Cancelar</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

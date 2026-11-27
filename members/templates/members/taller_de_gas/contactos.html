@@ -1,0 +1,122 @@
+{% extends 'members/base.html' %}
+{% block title %}Contactos - GasParts{% endblock %}
+{% block content %}
+{% if mensaje_exito %}
+<div style="text-align:center; margin-bottom: 20px;">
+    <p style="color: #34d399; font-weight: 700; background: rgba(52,211,153,0.15); padding: 12px 16px; border-radius: 8px; border: 1px solid #34d399; max-width: 420px; margin: 0 auto 20px;">{{ mensaje_exito }}</p>
+</div>
+{% endif %}
+{% if mensaje_error %}
+<div style="text-align:center; margin-bottom: 20px;">
+    <p style="color: #f87171; font-weight: 700; background: rgba(248,113,113,0.15); padding: 12px 16px; border-radius: 8px; border: 1px solid #f87171; max-width: 420px; margin: 0 auto 20px;">{{ mensaje_error }}</p>
+</div>
+{% endif %}
+<section class="page-title" style="text-align:center; margin: 12px 0 24px; padding: 0;">
+    <h1 style="font-size: 26px; font-weight: 700; color: var(--text-main); margin: 0; padding: 6px 0;">Contáctanos</h1>
+</section>
+
+<section style="max-width: 1300px; margin: 0 auto 60px; padding: 0 32px;">
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap: 32px; margin-bottom: 40px;">
+        <div class="contact-info" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; text-align:left; max-width:420px; width:100%;">
+            <h2 style="font-size: 24px; font-weight: 700; color: var(--text-main); margin-bottom: 32px;">Información de Contacto</h2>
+            <div class="contact-item" style="display: inline-block; align-items: flex-start; gap: 18px; margin-bottom: 28px; text-align:left;">
+                <div class="contact-icon" style="font-size: 26px; width: 52px; height: 52px; background: var(--bg-surface); border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--border);">📍</div>
+                <div class="contact-details">
+                    <h3 style="font-size: 17px; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Dirección</h3>
+                    <p style="color: var(--text-muted); font-size: 16px;">Calle Álamo #207<br>Ciudad Mante, CP. 89800</p>
+                </div>
+            </div>
+            <div class="contact-item" style="display: inline-block; align-items: flex-start; gap: 18px; margin-bottom: 28px; text-align:left;">
+                <div class="contact-icon" style="font-size: 26px; width: 52px; height: 52px; background: var(--bg-surface); border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--border);">📞</div>
+                <div class="contact-details">
+                    <h3 style="font-size: 17px; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Teléfono</h3>
+                    <p style="color: var(--text-muted); font-size: 16px;">(+52) 831-115-9553</p>
+                </div>
+            </div>
+            <div class="contact-item" style="display: inline-block; align-items: flex-start; gap: 18px; margin-bottom: 28px; text-align:left;">
+                <div class="contact-icon" style="font-size: 26px; width: 52px; height: 52px; background: var(--bg-surface); border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--border);">✉️</div>
+                <div class="contact-details">
+                    <h3 style="font-size: 17px; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Correo Electrónico</h3>
+                    <p style="color: var(--text-muted); font-size: 16px;">juanaguadosanjuan55@gmail.com</p>
+                </div>
+            </div>
+            <div class="contact-item" style="display: inline-block; align-items: flex-start; gap: 18px; text-align:left;">
+                <div class="contact-icon" style="font-size: 26px; width: 52px; height: 52px; background: var(--bg-surface); border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--border);">🕐</div>
+                <div class="contact-details">
+                    <h3 style="font-size: 17px; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Horario de Atención</h3>
+                    <p style="color: var(--text-muted); font-size: 16px;">Lunes a Viernes: 9:00am - 7:00pm<br>Sábado: 9:00am - 3:00pm</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; text-align:center; max-width:420px; width:100%;">
+            <h2 style="font-size: 24px; font-weight: 700; color: var(--text-main); margin-bottom: 24px;">Envíanos un Mensaje</h2>
+            <!-- Tabs -->
+            <div style="display:flex; gap:8px; margin-bottom:24px; justify-content:center;">
+                <button type="button" id="tab-email" class="btn btn-primary" onclick="mostrarTab('email')" style="flex:1;">Correo</button>
+                <button type="button" id="tab-whatsapp" class="btn btn-ghost" onclick="mostrarTab('whatsapp')" style="flex:1;">WhatsApp</button>
+            </div>
+            <!-- Formulario de correo -->
+            <div id="form-email">
+                <form method="post" action="." style="display:inline-block; text-align:left; width:100%; max-width:420px;">
+                    {% csrf_token %}
+                    <div class="form-group" style="margin-bottom: 24px;">
+                        <label style="display: block; font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Nombre Completo</label>
+                        <input type="text" name="nombre" required placeholder="Tu nombre" style="width: 100%; padding: 16px 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; color: var(--text-main); font-size: 15px; font-family: inherit;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 24px;">
+                        <label style="display: block; font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Correo Electrónico</label>
+                        <input type="email" name="email" required placeholder="tu@email.com" style="width: 100%; padding: 16px 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; color: var(--text-main); font-size: 15px; font-family: inherit;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 24px;">
+                        <label style="display: block; font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Mensaje</label>
+                        <textarea name="mensaje" rows="6" required placeholder="Cuéntanos cómo podemos ayudarte..." style="width: 100%; padding: 16px 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; color: var(--text-main); font-size: 15px; font-family: inherit; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="submit-button" style="width:100%;">Enviar por Correo</button>
+                </form>
+            </div>
+            <!-- Formulario de WhatsApp -->
+            <div id="form-whatsapp" style="display:none;">
+                <form id="whatsapp-form" style="display:inline-block; text-align:left; width:100%; max-width:420px;">
+                    <div class="form-group" style="margin-bottom: 24px;">
+                        <label style="display: block; font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Tu Nombre</label>
+                        <input type="text" id="wa-nombre" required placeholder="Tu nombre" style="width: 100%; padding: 16px 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; color: var(--text-main); font-size: 15px; font-family: inherit;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 24px;">
+                        <label style="display: block; font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Mensaje</label>
+                        <textarea id="wa-mensaje" rows="6" required placeholder="Escribe tu mensaje para WhatsApp..." style="width: 100%; padding: 16px 20px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; color: var(--text-main); font-size: 15px; font-family: inherit; resize: vertical;"></textarea>
+                    </div>
+                    <button type="button" class="submit-button" style="width:100%; background: linear-gradient(135deg, #25D366, #128C7E);" onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-map" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 0; overflow: hidden; height: 520px; width:100%;">
+        <h2 style="font-size: 24px; font-weight: 700; color: var(--text-main); margin: 0 0 20px 40px;">Nuestra Ubicación</h2>
+        <iframe src="https://www.google.com/maps?q=Calle+%C3%81lamo+%23207+Ciudad+Mante+89800+Tamaulipas&output=embed" width="100%" height="460" style="border:0; border-radius: 0 0 16px 16px; width:100%;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function mostrarTab(tab) {
+    document.getElementById('form-email').style.display = (tab === 'email') ? 'block' : 'none';
+    document.getElementById('form-whatsapp').style.display = (tab === 'whatsapp') ? 'block' : 'none';
+    document.getElementById('tab-email').className = (tab === 'email') ? 'btn btn-primary' : 'btn btn-ghost';
+    document.getElementById('tab-whatsapp').className = (tab === 'whatsapp') ? 'btn btn-primary' : 'btn btn-ghost';
+}
+function enviarWhatsApp() {
+    var nombre = document.getElementById('wa-nombre').value.trim();
+    var mensaje = document.getElementById('wa-mensaje').value.trim();
+    if (!nombre || !mensaje) {
+        alert('Por favor completa tu nombre y mensaje.');
+        return;
+    }
+    var texto = 'Hola, soy ' + nombre + '. ' + mensaje;
+    var url = 'https://wa.me/528311159553?text=' + encodeURIComponent(texto);
+    window.open(url, '_blank');
+}
+</script>
+{% endblock %}

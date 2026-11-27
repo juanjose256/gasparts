@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: gasparts
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn MiSitio.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gasparts-db
+          property: connectionString
+      - key: DJANGO_SUPERUSER_USERNAME
+        value: admin
+      - key: DJANGO_SUPERUSER_EMAIL
+        value: admin@gasparts.com
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false   # la escribes tú en Render, NO en GitHub
+      - key: BREVO_API_KEY
+        sync: false   # la clave API de Brevo (la pegas en Render, NO en GitHub)
+      - key: SENDER_EMAIL
+        sync: false   # correo remitente verificado en Brevo
+      - key: CONTACT_EMAIL
+        sync: false
+
+databases:
+  - name: gasparts-db
+    plan: free

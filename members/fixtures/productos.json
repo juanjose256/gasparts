@@ -1,0 +1,142 @@
+[
+{
+  "model": "members.producto",
+  "pk": 1,
+  "fields": {
+    "categoria": "otro",
+    "nombre": "Kit de Conversion GNV",
+    "descripcion": "Kit completo para conversion a gas natural vehicular. Incluye reducer, riel, inyectores y ECU.",
+    "precio": "8500.00",
+    "disponibilidad": "disponible",
+    "imagen": "members/IMEGENES/gnv.jpeg",
+    "creado": "2026-10-21T23:29:50.211Z",
+    "actualizado": "2026-10-21T23:29:50.211Z"
+  }
+},
+{
+  "model": "members.producto",
+  "pk": 2,
+  "fields": {
+    "categoria": "conversion_glp",
+    "nombre": "Kit de Conversion GLP",
+    "descripcion": "Sistema completo para conversion a gas LP. Ideal para camionetas y vehiculos ligeros.",
+    "precio": "7200.00",
+    "disponibilidad": "disponible",
+    "imagen": "members/IMEGENES/glp.jpeg",
+    "creado": "2026-10-22T00:13:42.458Z",
+    "actualizado": "2026-10-22T00:13:42.458Z"
+  }
+},
+{
+  "model": "members.producto",
+  "pk": 3,
+  "fields": {
+    "categoria": "reguladores",
+    "nombre": "Regulador de Presion GPL",
+    "descripcion": "Regulador de alta calidad para gas LP. Presion estable y duracion prolongada.",
+    "precio": "2800.00",
+    "disponibilidad": "disponible",
+    "imagen": "members/IMEGENES/media.webp",
+    "creado": "2026-10-22T00:13:42.471Z",
+    "actualizado": "2026-10-22T00:13:42.471Z"
+  }
+},
+{
+  "model": "members.producto",
+  "pk": 4,
+  "fields": {
+    "categoria": "tanques",
+    "nombre": "Tanque Toroidal GLP 60L",
+    "descripcion": "Tanque de almacenamiento de gas LP tipo toroidal. Capacidad 60 litros para van.",
+    "precio": "12500.00",
+    "disponibilidad": "disponible",
+    "imagen": "members/IMEGENES/tanqueG.jpg",
+    "creado": "2026-10-22T00:13:42.475Z",
+    "actualizado": "2026-10-22T00:13:42.475Z"
+  }
+},
+{
+  "model": "members.producto",
+  "pk": 5,
+  "fields": {
+    "categoria": "valvulas",
+    "nombre": "Multivalvula para Tanque",
+    "descripcion": "Multivalvula de llenado, salida de gas y salida de vapores. Compatible con tanques toroidales.",
+    "precio": "1850.00",
+    "disponibilidad": "disponible",
+    "imagen": "members/IMEGENES/multivalvula.webp",
+    "creado": "2026-10-22T00:13:42.475Z",
+    "actualizado": "2026-10-22T00:13:42.475Z"
+  }
+},
+{
+  "model": "members.producto",
+  "pk": 6,
+  "fields": {
+    "categoria": "inyectores",
+    "nombre": "Juego de Inyectores GPL",
+    "descripcion": "Juego de 4 inyectores de alta precision para sistemas de gas. Respuesta rapida.",
+    "precio": "3200.00",
+    "disponibilidad": "disponible",
+    "imagen": "members/IMEGENES/InyectorGLP.webp",
+    "creado": "2026-10-22T00:13:42.487Z",
+    "actualizado": "2026-10-22T00:13:42.487Z"
+  }
+},
+{
+  "model": "members.producto",
+  "pk": 7,
+  "fields": {
+    "categoria": "filtros",
+    "nombre": "Filtro de Gasolina/Gas",
+    "descripcion": "Filtro de linea de combustible dual. Compatible con gasolina y gas natural.",
+    "precio": "650.00",
+    "disponibilidad": "disponible",
+    "imagen": "members/IMEGENES/filtro.jpg",
+    "creado": "2026-10-22T00:13:42.491Z",
+    "actualizado": "2026-10-22T00:13:42.491Z"
+  }
+},
+{
+  "model": "members.producto",
+  "pk": 8,
+  "fields": {
+    "categoria": "electronica",
+    "nombre": "ECU de Control GPL",
+    "descripcion": "Unidad de control electronico para sistemas GLP. Programable y con diagnostico.",
+    "precio": "4500.00",
+    "disponibilidad": "disponible",
+    "imagen": "members/IMEGENES/control.webp",
+    "creado": "2026-10-22T00:13:42.501Z",
+    "actualizado": "2026-10-22T00:13:42.501Z"
+  }
+},
+{
+  "model": "members.producto",
+  "pk": 9,
+  "fields": {
+    "categoria": "conexiones",
+    "nombre": "Kit de Conexiones y Mangueras",
+    "descripcion": "Juego completo de mangueras de alta presion, conexiones y adaptadores.",
+    "precio": "0.01",
+    "disponibilidad": "disponible",
+    "imagen": "members/IMEGENES/mangueras.jpg",
+    "creado": "2026-10-22T00:13:42.507Z",
+    "actualizado": "2026-11-21T04:28:54.679Z"
+  }
+},
+{
+  "model": "members.producto",
+  "pk": 10,
+  "fields": {
+    "categoria": "switch",
+    "nombre": "Selector Gasolina/Gas",
+    "descripcion": "Switch selector de combustible con indicador LED. Instalacion en tablero.",
+    "precio": "890.00",
+    "disponibilidad": "disponible",
+    "imagen": "members/IMEGENES/selector.webp",
+    "creado": "2026-10-22T00:13:42.508Z",
+    "actualizado": "2026-10-22T00:13:42.508Z"
+  }
+}
+]

@@ -1,0 +1,60 @@
+{% extends "members/base.html" %}
+
+{% block title %}Carrito - GasParts{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="section-title">Tu carrito</h1>
+        <div id="carrito-contenido" class="carrito-grid">
+            <div class="carrito-items" id="carrito-items"></div>
+            <div class="carrito-resumen" id="carrito-resumen">
+                <h3>Resumen</h3>
+                <div class="resumen-linea"><span>Subtotal</span><span id="resumen-subtotal">$0.00</span></div>
+                <div class="resumen-linea"><span>Envío</span><span>Gratis</span></div>
+                <div class="resumen-linea resumen-total"><span>Total</span><span id="resumen-total">$0.00</span></div>
+                <button class="btn btn-primary btn-full btn-confirmar" onclick="abrirPago()">Confirmar compra</button>
+                <button class="btn btn-danger btn-full" onclick="vaciarCarrito()">Vaciar carrito</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal de pago -->
+<div id="pago-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-content" style="max-width:480px;">
+        <button class="modal-close" onclick="cerrarPago()">✕</button>
+        <h2 style="margin-bottom:16px;">Método de pago</h2>
+        <div style="display:flex; gap:8px; margin-bottom:20px;">
+            <button type="button" id="tab-tarjeta" class="btn btn-primary" onclick="mostrarPago('tarjeta')" style="flex:1;">Tarjeta</button>
+            <button type="button" id="tab-efectivo" class="btn btn-ghost" onclick="mostrarPago('efectivo')" style="flex:1;">Efectivo</button>
+        </div>
+        <!-- Tarjeta -->
+        <div id="pago-tarjeta">
+            <div class="form-group" style="margin-bottom:16px;">
+                <label style="display:block; font-size:13px; font-weight:600; color:var(--text-muted); margin-bottom:6px; text-transform:uppercase;">Número de tarjeta</label>
+                <input type="text" id="card-numero" placeholder="1234 5678 9012 3456" maxlength="19" style="width:100%; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; color:var(--text-main); font-size:14px; font-family:inherit;">
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+                <label style="display:block; font-size:13px; font-weight:600; color:var(--text-muted); margin-bottom:6px; text-transform:uppercase;">Nombre del titular</label>
+                <input type="text" id="card-nombre" placeholder="Como aparece en la tarjeta" style="width:100%; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; color:var(--text-main); font-size:14px; font-family:inherit;">
+            </div>
+            <div style="display:flex; gap:12px; margin-bottom:16px;">
+                <div style="flex:1;">
+                    <label style="display:block; font-size:13px; font-weight:600; color:var(--text-muted); margin-bottom:6px; text-transform:uppercase;">Vencimiento</label>
+                    <input type="text" id="card-venc" placeholder="MM/AA" maxlength="5" style="width:100%; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; color:var(--text-main); font-size:14px; font-family:inherit;">
+                </div>
+                <div style="flex:1;">
+                    <label style="display:block; font-size:13px; font-weight:600; color:var(--text-muted); margin-bottom:6px; text-transform:uppercase;">CVV</label>
+                    <input type="text" id="card-cvv" placeholder="123" maxlength="4" style="width:100%; padding:12px 16px; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; color:var(--text-main); font-size:14px; font-family:inherit;">
+                </div>
+            </div>
+        </div>
+        <!-- Efectivo -->
+        <div id="pago-efectivo" style="display:none;">
+            <p style="color:var(--text-muted); margin-bottom:16px;">Pagarás en efectivo al recibir tu pedido. Confirma para registrar la orden.</p>
+        </div>
+        <button class="btn btn-primary btn-full btn-confirmar" onclick="confirmarPago()">Confirmar pago</button>
+    </div>
+</div>
+{% endblock %}

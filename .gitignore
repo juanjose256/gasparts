@@ -1,0 +1,22 @@
+# Entorno virtual (NO se sube; Render instala desde requirements.txt)
+mySite/
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+
+# Base de datos local y archivos generados
+db.sqlite3
+staticfiles/
+
+# Secretos
+.env
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

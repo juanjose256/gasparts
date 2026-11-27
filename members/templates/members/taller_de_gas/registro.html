@@ -1,0 +1,33 @@
+{% extends 'members/base.html' %}
+{% block title %}Registrate - GasParts{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Crear Cuenta</h2>
+        {% if form.errors %}
+            <div class="alert alert-error">Por favor corrige los errores del formulario.</div>
+        {% endif %}
+        <form method="post" action="{% url 'registro' %}">
+            {% csrf_token %}
+            <div class="form-group" style="text-align: left;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Usuario</label>
+                {{ form.username }}
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Contrasena</label>
+                {{ form.password1 }}
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Confirmar Contrasena</label>
+                {{ form.password2 }}
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Correo Electronico</label>
+                {{ form.email }}
+            </div>
+            <button type="submit" class="submit-button">Registrate</button>
+        </form>
+        <p>Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesion</a></p>
+    </div>
+</div>
+{% endblock %}
